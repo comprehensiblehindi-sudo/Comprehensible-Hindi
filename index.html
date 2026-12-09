@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="claude:search" content="Homepage of Comprehensible Hindi, a YouTube channel and learning site that teaches Hindi through comprehensible input. Pick a level, play the Hindi podcast, read about the method and sign up for the newsletter. Indian signboard style with indigo, marigold and pink.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprehensible Hindi</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neel:#1d2570; --neel-deep:#121749; --genda:#f5b000; --rani:#d3246a; --chuna:#eceef6; --paper:#ffffff; --ink:#161a3d; --soft:#4b5080;
+  --bg:var(--chuna); --card:var(--paper); --line:#c9cde4;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1030; --card:#171c4f; --ink:#eceefb; --soft:#aab0e0; --line:#2c3380;}
+}
+:root[data-theme="dark"]{--bg:#0d1030; --card:#171c4f; --ink:#eceefb; --soft:#aab0e0; --line:#2c3380;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Hind",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rani);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Yatra One","Hind",serif;font-weight:400;line-height:1.15;margin:0}
+
+/* sign-board nav */
+.nav{background:var(--neel-deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
+.brand{font-family:"Yatra One",serif;font-size:1.35rem;text-decoration:none;color:var(--genda)}
+.nav ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0;flex-wrap:wrap;font-size:.98rem}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--genda)}
+.nav .soon{opacity:.6}
+
+/* hero */
+.hero{background:var(--neel);color:#fff;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.09) 0 3px,transparent 3.5px);background-size:26px 26px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding-top:3.5rem;padding-bottom:4rem}
+.hero h1{font-size:clamp(1.9rem,3.8vw,2.7rem)}
+.hero p{color:#dfe2fb;margin:1.1rem 0 1.8rem}
+.big{font-family:"Yatra One",serif;color:var(--genda);font-size:clamp(7rem,22vw,15rem);line-height:.95;text-align:center;
+  text-shadow:.04em .04em 0 var(--rani);animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.big .small{display:block;font-size:.078em;line-height:1;color:#fff;text-shadow:none;position:relative;z-index:1;left:1.96em;top:1.1em;margin-bottom:-.02em;white-space:nowrap}
+@keyframes drop{from{opacity:0;transform:translateY(-1.5rem) rotate(-3deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.big{animation:none}html{scroll-behavior:auto}}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:.2rem;font-weight:600;text-decoration:none;border:2px solid var(--genda)}
+.btn.main{background:var(--genda);color:#241a00}
+.btn.main:hover{background:#ffc62e}
+.btn.alt{color:#fff}
+.btn.alt:hover{background:rgba(255,255,255,.12)}
+
+/* saree border */
+.border{height:18px;background:
+  repeating-linear-gradient(90deg,var(--genda) 0 14px,var(--rani) 14px 28px,var(--neel) 28px 42px,var(--paper) 42px 48px)}
+
+section{padding:4rem 0}
+section h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:.6rem}
+.lede{color:var(--soft);margin:0 0 2rem}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.4rem}
+.ticket{background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column;position:relative;text-decoration:none;
+  -webkit-mask:radial-gradient(circle .6rem at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle .6rem at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle .6rem at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle .6rem at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket:hover{transform:translateY(-4px) rotate(-.6deg);transition:transform .2s}
+.ticket .top{background:var(--neel);color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;font-size:.9rem}
+.ticket .route{font-family:"Yatra One",serif;font-size:1.4rem;padding:1rem 1rem .2rem;line-height:1.2}
+.ticket .name{padding:0 1rem;color:var(--rani);font-weight:600}
+.ticket .desc{padding:.6rem 1rem 0;color:var(--soft);font-size:.98rem;flex:1}
+.ticket .cut{border-top:2px dashed var(--ink);margin:1rem 0 0;padding:.7rem 1rem;font-size:.92rem;display:flex;justify-content:space-between}
+
+/* about + philosophy */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.panel{background:var(--card);border-left:8px solid var(--genda);padding:1.6rem 1.8rem}
+.panel p{margin:.5rem 0 0}
+.principles{display:grid;gap:0;margin-top:1.5rem}
+.pr{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:1.4rem 0;border-top:2px solid var(--ink);align-items:baseline}
+.pr:last-child{border-bottom:2px solid var(--ink)}
+.pr h3{font-size:1.9rem;color:var(--rani);white-space:nowrap}
+.pr p{margin:0}
+.pr small{display:block;color:var(--soft);font-size:.9rem}
+
+/* tracker + letter */
+.dark{background:var(--neel-deep);color:#fff}
+.dark .lede{color:#cdd1f5}
+.letter{background:var(--genda);color:#241a00;padding:1.8rem;border:3px solid #241a00;position:relative;
+  background-image:repeating-linear-gradient(135deg,var(--genda) 0 18px,var(--rani) 18px 26px,var(--genda) 26px 44px,var(--neel) 44px 52px);background-size:100% 10px;background-repeat:no-repeat}
+.letter h3{font-size:1.7rem;margin-top:.6rem}
+.letter form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.letter input{flex:1 1 12rem;padding:.75rem .9rem;border:2px solid #241a00;background:#fff;font:inherit;color:#161a3d}
+.letter button{padding:.75rem 1.3rem;border:2px solid #241a00;background:#241a00;color:var(--genda);font:600 1rem "Hind",sans-serif;cursor:pointer}
+.letter button:hover{background:var(--rani);color:#fff}
+#note{margin:.8rem 0 0;font-size:.95rem;min-height:1.4em}
+
+.navbtn{background:var(--genda);color:#241a00;border:0;padding:.35rem .9rem;font:600 .95rem "Hind",sans-serif;cursor:pointer}
+.navbtn:hover{background:#ffc62e}
+.panel+.panel{margin-top:1.4rem}
+.panel h3{font-size:1.5rem;color:var(--rani);margin-bottom:.3rem}
+.byline{font-family:"Yatra One",serif;font-size:1.35rem;color:var(--soft);margin:.4rem 0 0}
+.pull{font-family:"Yatra One",serif;font-size:1.25rem;color:var(--rani)}
+.pod{background:var(--neel-deep);color:#fff}
+.pod h2{color:var(--genda)}
+.podgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:start;margin-top:1.4rem}
+.deck{background:var(--genda);color:#241a00;border:3px solid #241a00;padding:1.5rem}
+.deck .ep{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.deck h3{font-size:1.9rem;margin:.3rem 0 .2rem}
+.deck .meta{margin-bottom:1rem}
+.playbtn,.lock{border:2px solid #241a00;font:600 1.05rem "Hind",sans-serif;cursor:pointer;padding:.75rem 1.3rem}
+.playbtn{background:#241a00;color:var(--genda)}
+.playbtn:hover{background:var(--rani);color:#fff}
+.lock{background:transparent;color:#241a00;margin-top:1rem;display:block}
+.lock:hover{background:#241a00;color:var(--genda)}
+.frame{width:100%;aspect-ratio:16/9;border:0;display:block}
+.plat{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem}
+.plat a{font-weight:600}
+.eps{list-style:none;margin:0;padding:0}
+.eps li{border-top:1px solid rgba(255,255,255,.25)}
+.eps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5.8rem 1fr 3.6rem;gap:1rem;width:100%;padding:.7rem 0;cursor:pointer;align-items:baseline}
+.eps button:hover .t,.eps li.on .t{color:var(--genda)}
+.eps button:focus-visible{outline:3px solid var(--genda);outline-offset:2px}
+.eps .dt,.eps .mn{font-size:.9rem;color:#cdd1f5}
+.eps{max-height:34rem;overflow-y:auto}
+.deck .alt{display:inline-block;margin-top:.9rem;font-weight:600}
+dialog{border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:0;max-width:24rem;width:calc(100% - 2rem)}
+dialog::backdrop{background:rgba(13,16,48,.7)}
+.dbox{padding:1.5rem;display:grid;gap:.6rem}
+.dbox h3{font-size:1.6rem}
+.dbox input{padding:.7rem .8rem;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit}
+.dbox button{padding:.7rem 1rem;border:2px solid var(--ink);background:var(--neel);color:#fff;font:600 1rem "Hind",sans-serif;cursor:pointer}
+.dbox button.x{background:transparent;color:var(--ink)}
+#lmsg{margin:0;min-height:1.4em;font-size:.95rem}
+.letter{max-width:44rem;margin:0 auto}
+@media (max-width:760px){.podgrid{grid-template-columns:1fr}.eps button{grid-template-columns:1fr auto}.eps .dt{display:none}}
+footer{background:var(--neel-deep);color:#cdd1f5;padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:"Yatra One",serif;font-weight:400;color:var(--genda);font-size:1.2rem}
+
+@media (max-width:760px){
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .big{order:-1;font-size:7rem}
+  .big .small{font-size:1.1rem;left:0;top:0;margin-bottom:.7rem}
+  .pr{grid-template-columns:1fr;gap:.4rem}
+  section{padding:3rem 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Comprehensible हिंदी</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#levels">Videos</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#about">About CI Hindi</a></li>
+      <li><a href="#philosophy">CI Philosophy</a></li>
+      <li><a href="#letter">Newsletter</a></li>
+      <li><button class="navbtn" id="authbtn" type="button">Log in</button></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Learn Hindi by<br>understanding it, not by<br>memorising it.</h1>
+      <p>Comprehensible Hindi is a YouTube channel and learning space for people learning Hindi. Our focus is not on teaching you the language but on helping you acquire it naturally. We use pictures, gestures, engaging stories, and everyday situations to make the learning process natural.</p>
+      <div class="btns">
+        <a class="btn main" href="https://www.youtube.com/@ComprehensibleHindi">Watch on YouTube</a>
+      </div>
+    </div>
+    <div class="big" aria-hidden="true"><span class="small">Comprehensible</span>हिन्दी</div>
+  </div>
+</section>
+<div class="border" aria-hidden="true"></div>
+
+<section id="levels">
+  <div class="wrap">
+    <h2>Pick your level</h2>
+    <p class="lede">Not sure where to start? Choose the level that sounds like you.</p>
+    <div class="tickets">
+      <a class="ticket" data-level="Super-beginner" href="https://www.youtube.com/playlist?list=PLv-SeoF3w-61M2C7K1B1HC6s5uzC1Ygx-">
+        <div class="top"><span>Level 1</span><span>स्तर १</span></div>
+        <div class="route">शून्य → शुरुआत</div>
+        <div class="name">Super-beginner</div>
+        <div class="cut"><span>Start here</span><span>Open</span></div>
+      </a>
+      <a class="ticket" data-level="Beginner" href="https://www.youtube.com/playlist?list=PLv-SeoF3w-60N2zaJntHxgMFz8BWEc7rT">
+        <div class="top"><span>Level 2</span><span>स्तर २</span></div>
+        <div class="route">शुरुआत → बातचीत</div>
+        <div class="name">Beginner</div>
+        <div class="cut"><span>Next stop</span><span>Open</span></div>
+      </a>
+      <a class="ticket" data-level="Intermediate" href="https://www.youtube.com/playlist?list=PLv-SeoF3w-61qag4UhejltQ7OwDyvOhY6">
+        <div class="top"><span>Level 3</span><span>स्तर ३</span></div>
+        <div class="route">बातचीत → कहानी</div>
+        <div class="name">Intermediate</div>
+        <div class="cut"><span>Keep going</span><span>Open</span></div>
+      </a>
+      <a class="ticket" data-level="Advanced" href="https://www.youtube.com/playlist?list=PLv-SeoF3w-60Y-aoaeAACkh8h628vFu6J">
+        <div class="top"><span>Level 4</span><span>स्तर ४</span></div>
+        <div class="route">कहानी → सहजता</div>
+        <div class="name">Advanced</div>
+        <div class="cut"><span>Final stop</span><span>Open</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="border" aria-hidden="true"></div>
+
+<section id="podcast" class="pod">
+  <div class="wrap">
+    <h2>Hindi Podcast</h2>
+    <div class="podgrid">
+      <div class="deck" id="deck"></div>
+      <ul class="eps" id="eps" aria-label="All episodes"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About CI Hindi</h2>
+      <p class="byline">CI Hindi channel is run by Pawan.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>How it started?</h3>
+        <p>When I wanted to learn English and later Spanish, I found endless learning resources online. But during my Spanish-learning journey, I noticed that many people learning Hindi struggled to find good learning content.</p>
+        <p>So, I decided to do something about it. That’s how Comprehensible Hindi started!</p>
+      </div>
+      <div class="panel">
+        <h3>My approach</h3>
+        <p>My videos are based on Dr. Stephen Krashen’s theory of Comprehensible Input (CI). The idea is simple: we acquire languages by listening to and reading things we can understand. No need to memorise everything.</p>
+        <p class="pull">Just understand, listen and enjoy the journey!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy" style="background:var(--card)">
+  <div class="wrap">
+    <h2>The CI Philosophy</h2>
+    <div class="principles">
+      <div class="pr"><h3>समझो</h3><p><b>Understand first.</b> Don’t worry if you don’t understand everything. Focus on understanding the overall meaning. With time and repeated exposure, you’ll start recognising more words and understanding more naturally.</p></div>
+      <div class="pr"><h3>सुनो</h3><p><b>Listen a lot.</b> Keep listening. The more Hindi you listen to and understand, the more naturally you’ll acquire the language over time.</p></div>
+      <div class="pr"><h3>धीरे-धीरे</h3><p><b>Go at your pace.</b> Speaking comes by itself when you are ready. No one has to push you to talk on day one.</p></div>
+      <div class="pr"><h3>मज़े से</h3><p><b>Enjoy it.</b> You will keep going if the topic is interesting. Stories, food, cities and real life, not drills.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="letter" class="dark">
+  <div class="wrap">
+    <div class="letter" id="newsletter">
+      <h3>Get the Hindi letter</h3>
+      <p style="margin:.4rem 0 0">One short email when a new video or podcast episode is out. No spam.</p>
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="b459a713-a400-42bf-9c83-301f90a98452"></script>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Made in Delhi.<br><a href="https://www.youtube.com/@ComprehensibleHindi">YouTube channel</a></div>
+  </div>
+</footer>
+
+<dialog id="login"><div class="dbox"><h3>Log in</h3>
+  <label for="lem">Your email</label><input id="lem" type="email" autocomplete="email">
+  <button id="lsend" type="button">Send me a code</button>
+  <div id="lstep2" hidden style="display:grid;gap:.6rem"><label for="lcode">Code from your email</label><input id="lcode" inputmode="numeric" autocomplete="one-time-code"><button id="lverify" type="button">Log in</button></div>
+  <p id="lmsg" role="status"></p><button id="lclose" type="button" class="x">Close</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.js"></script>
+<script>
+var YT_KEY='' /* paste Google API key */, PODCAST_PLAYLIST='' /* paste podcast playlist ID (starts with PL) */;
+var SB_URL='' /* paste Supabase Project URL */, SB_KEY='' /* paste Supabase anon public key */;
+var CHANNEL='https://www.youtube.com/@ComprehensibleHindi';
+var LISTEN=PODCAST_PLAYLIST?'https://www.youtube.com/playlist?list='+PODCAST_PLAYLIST:CHANNEL;
+var PLATFORMS=[['YouTube',LISTEN],['Spotify','']];
+/* Used until the YouTube connection above is filled in */
+var EPISODES=[
+ {t:'My routine'},
+ {t:'EP-3 · Learn about Cricket in Hindi',d:'22 Oct 2026',m:17,id:'2X40dxFzqWU'},
+ {t:'EP-2 · How’s winter in India?',d:'4 Oct 2026',m:18},
+ {t:'EP-1 · How is it in Delhi?',d:'20 Sep 2026',m:14,id:'47WfZ1rrjCw'},
+ {t:'Learn Advanced Hindi',d:'10 Jul 2026',m:17},
+ {t:'Slow Hindi listening practice',d:'5 Jul 2026',m:17},
+ {t:'Why do I like India?',d:'23 Jun 2026',m:17},
+ {t:'Real Hindi Talk',d:'14 Jun 2026',m:24},
+ {t:'Learn Hindi with Slow Hindi Podcast',d:'3 Mar 2026',m:18},
+ {t:'Become fluent in Hindi',d:'24 Feb 2026',m:16},
+ {t:'Practice Hindi Listening',d:'12 Feb 2026',m:16}
+];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function clean(t){var p=t.split('|').map(function(s){return s.trim()}).filter(Boolean);return /^EP-?\d+$/i.test(p[0])&&p[1]?p[0]+' · '+p[1]:(p[0]||t)}
+function fmt(x){return new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+async function loadYT(){
+ var all=[],tok='';
+ do{var r=await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId='+PODCAST_PLAYLIST+'&key='+YT_KEY+(tok?'&pageToken='+tok:''));
+  var j=await r.json();if(!j.items)throw new Error('YouTube');all=all.concat(j.items);tok=j.nextPageToken||''}while(tok);
+ all=all.filter(function(i){return i.snippet.title!=='Private video'&&i.snippet.title!=='Deleted video'});
+ var dur={},ids=all.map(function(i){return i.contentDetails.videoId});
+ for(var k=0;k<ids.length;k+=50){var r2=await fetch('https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id='+ids.slice(k,k+50).join(',')+'&key='+YT_KEY);var j2=await r2.json();
+  (j2.items||[]).forEach(function(v){var m=/PT(?:(\d+)H)?(?:(\d+)M)?/.exec(v.contentDetails.duration);dur[v.id]=(+m[1]||0)*60+(+m[2]||0)})}
+ return all.map(function(i){var at=i.contentDetails.videoPublishedAt||i.snippet.publishedAt;return {id:i.contentDetails.videoId,t:clean(i.snippet.title),d:fmt(at),at:at,m:dur[i.contentDetails.videoId]}})
+  .sort(function(a,b){return new Date(b.at)-new Date(a.at)});
+}
+var deck=document.getElementById('deck'),ul=document.getElementById('eps'),rows=[];
+function select(e,auto,i){
+ deck.replaceChildren();
+ deck.appendChild(el('div','ep',i===0?'Latest episode':'Now playing'));
+ deck.appendChild(el('h3',null,e.t));
+ deck.appendChild(el('div','meta',[e.m?e.m+' min':'',e.d||''].filter(Boolean).join(' · ')));
+ var slot=el('div');
+ function play(){if(!e.id){window.open(LISTEN,'_blank');return}var f=document.createElement('iframe');f.className='frame';f.src='https://www.youtube-nocookie.com/embed/'+e.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=e.t;slot.replaceChildren(f)}
+ var b=el('button','playbtn','▶  Play episode');b.type='button';b.onclick=play;slot.appendChild(b);deck.appendChild(slot);
+ var a=el('a','alt','Watch on YouTube');a.href=e.id?'https://www.youtube.com/watch?v='+e.id:LISTEN;a.target='_blank';a.rel='noopener';deck.appendChild(a);
+ var row=el('div','plat');PLATFORMS.forEach(function(p){if(!p[1])return;var x=el('a',null,'Listen on '+p[0]);x.href=p[1];x.target='_blank';x.rel='noopener';row.appendChild(x)});deck.appendChild(row);
+ rows.forEach(function(li,k){li.className=k===i?'on':''});
+ if(auto)play();
+}
+function render(list){
+ ul.replaceChildren();rows=[];
+ list.forEach(function(e,i){var li=el('li'),b=el('button');b.type='button';b.appendChild(el('span','dt',e.d||''));b.appendChild(el('span','t',e.t));b.appendChild(el('span','mn',e.m?e.m+' min':''));
+  b.onclick=function(){select(e,true,i);if(window.innerWidth<760)deck.scrollIntoView({behavior:'smooth',block:'start'})};li.appendChild(b);ul.appendChild(li);rows.push(li)});
+ select(list[0],false,0);
+}
+render(EPISODES);
+if(YT_KEY&&PODCAST_PLAYLIST){loadYT().then(function(l){if(l.length)render(l)}).catch(function(){})}
+
+var user=null,sb=null;
+try{if(SB_URL&&SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(x){}
+var dlg=document.getElementById('login'),msg=document.getElementById('lmsg'),em=document.getElementById('lem'),cd=document.getElementById('lcode'),ab=document.getElementById('authbtn');
+ab.parentNode.hidden=!sb;
+function openLogin(){if(user)return;dlg.showModal()}
+function setUser(u){user=u||null;ab.textContent=user?'Log out':'Log in'}
+ab.onclick=function(){if(user){if(sb)sb.auth.signOut()}else openLogin()};
+document.getElementById('lclose').onclick=function(){dlg.close()};
+document.getElementById('lsend').onclick=async function(){if(!sb)return;var v=em.value.trim();if(!v||!em.checkValidity()){msg.textContent='Please enter a valid email.';return}
+ msg.textContent='Sending…';var r=await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}});
+ if(r.error){msg.textContent=r.error.message;return}msg.textContent='We emailed you a code. Type it below.';document.getElementById('lstep2').hidden=false};
+document.getElementById('lverify').onclick=async function(){if(!sb)return;var r=await sb.auth.verifyOtp({email:em.value.trim(),token:cd.value.trim(),type:'email'});
+ if(r.error){msg.textContent=r.error.message;return}dlg.close()};
+if(sb){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,x){setUser(x&&x.user)})}
+</script>
+</body>
+</html>
