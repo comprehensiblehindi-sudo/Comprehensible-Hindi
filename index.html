@@ -285,25 +285,25 @@ footer b{font-family:"Yatra One",serif;font-weight:400;color:var(--genda);font-s
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
-var YT_KEY='' /* paste Google API key */, PODCAST_PLAYLIST='PLv-SeoF3w-622Dh52QM8yLrA1_JYrk_zz';
+var YT_KEY='AIzaSyBpAWSwLWWSNdTk3IkXmOTYD5_Ok-RXN64', PODCAST_PLAYLIST='PLv-SeoF3w-622Dh52QM8yLrA1_JYrk_zz';
 var SB_URL='https://ekabiwkaxmdidpdavyvi.supabase.co', SB_KEY='sb_publishable_b5-ns--Ae8A502MGnmH6Mw_YrSp3KQk';
 var CHANNEL='https://www.youtube.com/@ComprehensibleHindi';
 var LISTEN='https://www.youtube.com/playlist?list='+PODCAST_PLAYLIST;
-var SPOTIFY='https://open.spotify.com/show/5g23JDHdDg5QAjr53FrGZ5', APPLE='https://podcasts.apple.com/us/podcast/comprehensible-hindi-podcast/id6814539228';
+function A(a){return 'https://anchor.fm/s/117723b1c/podcast/play/'+a[0]+'/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F'+a[1]+'%2F'+a[2]+'.mp3'}
 /* Used until YT_KEY is filled in. Newest first. Titles left out here are read from YouTube by the page itself. */
 var EPISODES=[
- {t:'EP-5 · Poos ki raat',id:'gps1HzuNdKo'},
+ {t:'EP-5 · Poos ki raat',at:'2026-12-11',id:'gps1HzuNdKo'},
  {id:'793J_FeoXzE'},
- {t:'EP-3 · Learn about Cricket in Hindi',d:'22 Oct 2026',m:17,id:'2X40dxFzqWU'},
+ {t:'EP-3 · Learn about Cricket in Hindi',at:'2026-10-22',d:'22 Oct 2026',m:17,id:'2X40dxFzqWU'},
  {id:'PBbE1NT6r-Y'},
- {t:'EP-1 · How is it in Delhi?',d:'20 Sep 2026',m:14,id:'47WfZ1rrjCw'},
+ {t:'EP-1 · How is it in Delhi?',at:'2026-09-20',d:'20 Sep 2026',m:14,id:'47WfZ1rrjCw'},
  {id:'yuJcqufdIsw'},
  {t:'I almost lost my Phone twice',id:'qQ-gUu6xjB8'},
  {id:'vDZIuVHQKFA'},
  {id:'nNR9Mc6iw2o'},
  {id:'OmUTxPyJhiw'},
  {id:'Pzzid06JRQ0'},
- {t:'Practice Hindi Listening',d:'12 Feb 2026',m:16,id:'lbsQJghnHdU'},
+ {t:'Practice Hindi Listening',at:'2026-02-12',d:'12 Feb 2026',m:16,id:'lbsQJghnHdU'},
  {id:'Jsha_gjwAFQ'}
 ];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -332,11 +332,10 @@ function select(e,auto,i){
   else if(e.au){var au=document.createElement('audio');au.controls=true;au.autoplay=true;au.src=e.au;au.style.width='100%';slot.replaceChildren(au)}
   else window.open(LISTEN,'_blank')}
  var b=el('button','playbtn','▶  Play episode');b.type='button';b.onclick=play;slot.appendChild(b);deck.appendChild(slot);
- var a=el('a','alt','Watch on YouTube');a.href=e.id?'https://www.youtube.com/watch?v='+e.id:LISTEN;a.target='_blank';a.rel='noopener';deck.appendChild(a);
- var row=el('div','plat');row.appendChild(document.createTextNode('Listen on '));
- var sp=el('a',null,'Spotify');sp.href=SPOTIFY;sp.target='_blank';sp.rel='noopener';row.appendChild(sp);
- if(APPLE){row.appendChild(document.createTextNode(' or '));var ap=el('a',null,'Apple Podcasts');ap.href=APPLE;ap.target='_blank';ap.rel='noopener';row.appendChild(ap)}
- deck.appendChild(row);
+ if(e.id){var a=el('a','alt','Watch on YouTube');a.href='https://www.youtube.com/watch?v='+e.id;a.target='_blank';a.rel='noopener';deck.appendChild(a)}
+ var parts=[['Spotify',e.sp],['Apple Podcasts',e.ap]].filter(function(p){return p[1]});
+ if(parts.length){var row=el('div','plat');row.appendChild(document.createTextNode('Listen on '));
+  parts.forEach(function(p,k){if(k)row.appendChild(document.createTextNode(' or '));var x=el('a',null,p[0]);x.href=p[1];x.target='_blank';x.rel='noopener';row.appendChild(x)});deck.appendChild(row)}
  rows.forEach(function(li,k){li.className=k===i?'on':''});
  if(auto)play();
 }
@@ -349,7 +348,22 @@ function render(list){
 function titles(list){list.forEach(function(e){if(e.t||!e.id)return;
  fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+e.id)).then(function(r){return r.json()}).then(function(j){e.t=clean(j.title);if(e.el)e.el.textContent=e.t;if(e.h&&e.h.isConnected)e.h.textContent=e.t}).catch(function(){})})}
 render(EPISODES);titles(EPISODES);
-if(YT_KEY&&PODCAST_PLAYLIST){loadYT().then(function(l){if(l.length)render(l)}).catch(function(){})}
+function titleOf(e){return fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+e.id)).then(function(r){return r.json()}).then(function(j){e.t=clean(j.title)}).catch(function(){})}
+async function build(){
+ var yt=[];
+ if(YT_KEY&&PODCAST_PLAYLIST){try{yt=await loadYT()}catch(x){}}
+ if(!yt.length){yt=EPISODES.map(function(e){return Object.assign({},e)});await Promise.all(yt.map(function(e){return e.t?0:titleOf(e)}))}
+ var links=[];try{links=await (await fetch('podcast-links.json')).json()}catch(x){}
+ var out=yt.map(function(y){
+  for(var i=0;i<links.length;i++){var L=links[i];
+   if(!L.used&&((L.id&&y.id===L.id)||(L.match&&new RegExp(L.match,'i').test(y.t||'')))){L.used=true;y.sp=L.sp;y.ap=L.ap;if(L.au)y.au=A(L.au);if(L.t)y.t=L.t;if(!y.m)y.m=L.m;if(!y.at)y.at=L.date;break}}
+  return y});
+ links.forEach(function(L){if(!L.used)out.push({t:L.t,m:L.m,at:L.date,sp:L.sp,ap:L.ap,au:L.au?A(L.au):''})});
+ out.forEach(function(e){if(e.at)e.d=fmt(e.at)});
+ out.sort(function(a,b){return (b.at?new Date(b.at):0)-(a.at?new Date(a.at):0)});
+ render(out);
+}
+build();
 
 var user=null,sb=null;
 try{if(SB_URL&&SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(x){}
