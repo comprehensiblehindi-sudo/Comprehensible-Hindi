@@ -85,9 +85,10 @@ section h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:.6rem}
 /* tracker + letter */
 .dark{background:var(--neel-deep);color:#fff}
 .dark .lede{color:#cdd1f5}
-.letter{background:var(--genda);color:#241a00;padding:1.8rem;border:3px solid #241a00;position:relative;
+.letter{background:var(--genda);color:#241a00;padding:1.8rem;border:3px solid #241a00;position:relative;width:100%;max-width:44rem;margin:0 auto;
   background-image:repeating-linear-gradient(135deg,var(--genda) 0 18px,var(--rani) 18px 26px,var(--genda) 26px 44px,var(--neel) 44px 52px);background-size:100% 10px;background-repeat:no-repeat}
 .letter h3{font-size:1.7rem;margin:.6rem 0 1rem}
+.letter iframe,.letter [data-beehiiv-form]{width:100% !important;max-width:100% !important;min-width:0 !important;display:block}
 .letter form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 .letter input{flex:1 1 12rem;padding:.75rem .9rem;border:2px solid #241a00;background:#fff;font:inherit;color:#161a3d}
 .letter button{padding:.75rem 1.3rem;border:2px solid #241a00;background:#241a00;color:var(--genda);font:600 1rem "Hind",sans-serif;cursor:pointer}
@@ -131,8 +132,13 @@ dialog::backdrop{background:rgba(13,16,48,.7)}
 .dbox button{padding:.7rem 1rem;border:2px solid var(--ink);background:var(--neel);color:#fff;font:600 1rem "Hind",sans-serif;cursor:pointer}
 .dbox button.x{background:transparent;color:var(--ink)}
 #lmsg{margin:0;min-height:1.4em;font-size:.95rem}
-.letter{max-width:44rem;margin:0 auto}
-@media (max-width:760px){.letter{padding:1rem}.podgrid{grid-template-columns:1fr}.eps button{grid-template-columns:1fr auto}.eps .dt{display:none}}
+@media (max-width:760px){
+  .wrap{padding:0 .85rem}
+  .letter{padding:1.2rem .85rem}
+  .podgrid{grid-template-columns:1fr}
+  .eps button{grid-template-columns:1fr auto}
+  .eps .dt{display:none}
+}
 footer{background:var(--neel-deep);color:#cdd1f5;padding:2rem 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer b{font-family:"Yatra One",serif;font-weight:400;color:var(--genda);font-size:1.2rem}
