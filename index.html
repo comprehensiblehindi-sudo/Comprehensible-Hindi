@@ -307,7 +307,11 @@ var EPISODES=[
  {id:'Jsha_gjwAFQ'}
 ];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function clean(t){var p=t.split('|').map(function(s){return s.trim()}).filter(Boolean);return /^EP-?\d+$/i.test(p[0])&&p[1]?p[0]+' · '+p[1]:(p[0]||t)}
+function clean(t){var p=t.split('|').map(function(s){return s.trim()}).filter(Boolean);
+ if(/^EP-?\d+$/i.test(p[0])&&p[1])return p[0]+' · '+p[1];
+ var g=/podcast|comprehensible|intermediate|advance|beginner|learn hindi|how to learn|naturally/i;
+ if(/^learn (advanced )?hindi$/i.test(p[0])&&p[1]&&!g.test(p[1]))return p[1];
+ return p[0]||t}
 function fmt(x){return new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 async function loadYT(){
  var all=[],tok='';
