@@ -5,6 +5,9 @@
 <meta name="claude:search" content="Homepage of Comprehensible Hindi, a YouTube channel and learning site that teaches Hindi through comprehensible input. Pick a level, play the Hindi podcast, read about the method and sign up for the newsletter. Indian signboard style with indigo, marigold and pink.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comprehensible Hindi</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -420,97 +423,4 @@ function A(a){return 'https://anchor.fm/s/117723b1c/podcast/play/'+a[0]+'/https%
 var EPISODES=[
  {t:'EP-5 · Poos ki raat',at:'2026-12-11',id:'gps1HzuNdKo'},
  {id:'793J_FeoXzE'},
- {t:'EP-3 · Learn about Cricket in Hindi',at:'2026-10-22',d:'22 Oct 2026',m:17,id:'2X40dxFzqWU'},
- {id:'PBbE1NT6r-Y'},
- {t:'EP-1 · How is it in Delhi?',at:'2026-09-20',d:'20 Sep 2026',m:14,id:'47WfZ1rrjCw'},
- {id:'yuJcqufdIsw'},
- {t:'I almost lost my Phone twice',id:'qQ-gUu6xjB8'},
- {id:'vDZIuVHQKFA'},
- {id:'nNR9Mc6iw2o'},
- {id:'OmUTxPyJhiw'},
- {id:'Pzzid06JRQ0'},
- {t:'Practice Hindi Listening',at:'2026-02-12',d:'12 Feb 2026',m:16,id:'lbsQJghnHdU'},
- {id:'Jsha_gjwAFQ'}
-];
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function clean(t){var p=t.split('|').map(function(s){return s.trim()}).filter(Boolean);
- if(/^EP-?\d+$/i.test(p[0])&&p[1])return p[0]+' · '+p[1];
- var g=/podcast|comprehensible|intermediate|advance|beginner|learn hindi|how to learn|naturally/i;
- if(/^learn (advanced )?hindi$/i.test(p[0])&&p[1]&&!g.test(p[1]))return p[1];
- return p[0]||t}
-function fmt(x){return new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
-async function loadYT(){
- var all=[],tok='';
- do{var r=await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId='+PODCAST_PLAYLIST+'&key='+YT_KEY+(tok?'&pageToken='+tok:''));
-  var j=await r.json();if(!j.items)throw new Error('YouTube');all=all.concat(j.items);tok=j.nextPageToken||''}while(tok);
- all=all.filter(function(i){return i.snippet.title!=='Private video'&&i.snippet.title!=='Deleted video'});
- var dur={},ids=all.map(function(i){return i.contentDetails.videoId});
- for(var k=0;k<ids.length;k+=50){var r2=await fetch('https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id='+ids.slice(k,k+50).join(',')+'&key='+YT_KEY);var j2=await r2.json();
-  (j2.items||[]).forEach(function(v){var m=/PT(?:(\d+)H)?(?:(\d+)M)?/.exec(v.contentDetails.duration);dur[v.id]=(+m[1]||0)*60+(+m[2]||0)})}
- return all.map(function(i){var at=i.contentDetails.videoPublishedAt||i.snippet.publishedAt;return {id:i.contentDetails.videoId,t:clean(i.snippet.title),d:fmt(at),at:at,m:dur[i.contentDetails.videoId]}})
-  .sort(function(a,b){return new Date(b.at)-new Date(a.at)});
-}
-var deck=document.getElementById('deck'),ul=document.getElementById('eps'),rows=[];
-function select(e,auto,i){
- deck.replaceChildren();
- deck.appendChild(el('div','ep',i===0?'Latest episode':'Now playing'));
- var hh=el('h3',null,e.t||'Podcast episode');e.h=hh;deck.appendChild(hh);
- deck.appendChild(el('div','meta',[e.m?e.m+' min':'',e.d||''].filter(Boolean).join(' · ')));
- var slot=el('div');
- function play(){
-  if(e.id){var f=document.createElement('iframe');f.className='frame';f.src='https://www.youtube-nocookie.com/embed/'+e.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=e.t||'Podcast episode';slot.replaceChildren(f)}
-  else if(e.au){var au=document.createElement('audio');au.controls=true;au.autoplay=true;au.src=e.au;au.style.width='100%';slot.replaceChildren(au)}
-  else window.open(LISTEN,'_blank')}
- var b=el('button','playbtn','▶  Play episode');b.type='button';b.onclick=play;slot.appendChild(b);deck.appendChild(slot);
- if(e.id){var a=el('a','alt','Watch on YouTube');a.href='https://www.youtube.com/watch?v='+e.id;a.target='_blank';a.rel='noopener';deck.appendChild(a)}
- var parts=[['Spotify',e.sp],['Apple Podcasts',e.ap]].filter(function(p){return p[1]});
- if(parts.length){var row=el('div','plat');row.appendChild(document.createTextNode('Listen on '));
-  parts.forEach(function(p,k){if(k)row.appendChild(document.createTextNode(' or '));var x=el('a');x.innerHTML=IC[p[0]]+'<span>'+p[0]+'</span>';x.href=p[1];x.target='_blank';x.rel='noopener';row.appendChild(x)});deck.appendChild(row)}
- rows.forEach(function(li,k){li.className=k===i?'on':''});
- if(auto)play();
-}
-function render(list){
- ul.replaceChildren();rows=[];
- list.forEach(function(e,i){var li=el('li'),b=el('button');b.type='button';b.appendChild(el('span','dt',e.d||''));var tt=el('span','t',e.t||'Podcast episode');e.el=tt;b.appendChild(tt);b.appendChild(el('span','mn',e.m?e.m+' min':''));
-  b.onclick=function(){select(e,true,i);if(window.innerWidth<760)deck.scrollIntoView({behavior:'smooth',block:'start'})};li.appendChild(b);ul.appendChild(li);rows.push(li)});
- select(list[0],false,0);
-}
-function titles(list){list.forEach(function(e){if(e.t||!e.id)return;
- fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+e.id)).then(function(r){return r.json()}).then(function(j){e.t=clean(j.title);if(e.el)e.el.textContent=e.t;if(e.h&&e.h.isConnected)e.h.textContent=e.t}).catch(function(){})})}
-render(EPISODES);titles(EPISODES);
-var IC={'Spotify':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path fill="#000" d="M17.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>','Apple Podcasts':'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="apg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F452FF"/><stop offset="1" stop-color="#832BC1"/></linearGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#apg)"/><g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"><path d="M7.6 15.4a5.6 5.6 0 118.8 0"/><path d="M9.4 13.4a3.2 3.2 0 115.2 0"/></g><circle cx="12" cy="10.2" r="1.5" fill="#fff"/><path fill="#fff" d="M12 12.6c-.9 0-1.5.6-1.5 1.4l.4 4.2c.1.8.5 1.2 1.1 1.2s1-.4 1.1-1.2l.4-4.2c0-.8-.6-1.4-1.5-1.4z"/></svg>'};
-function titleOf(e){return fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+e.id)).then(function(r){return r.json()}).then(function(j){e.t=clean(j.title)}).catch(function(){})}
-async function build(){
- var yt=[];
- if(YT_KEY&&PODCAST_PLAYLIST){try{yt=await loadYT()}catch(x){}}
- if(!yt.length){yt=EPISODES.map(function(e){return Object.assign({},e)});await Promise.all(yt.map(function(e){return e.t?0:titleOf(e)}))}
- var links=[];try{links=await (await fetch('podcast-links.json')).json()}catch(x){}
- var out=yt.map(function(y){
-  for(var i=0;i<links.length;i++){var L=links[i];
-   if(!L.used&&((L.id&&y.id===L.id)||(L.match&&new RegExp(L.match,'i').test(y.t||'')))){L.used=true;y.sp=L.sp;y.ap=L.ap;if(L.au)y.au=A(L.au);if(L.t)y.t=L.t;if(!y.m)y.m=L.m;if(!y.at)y.at=L.date;break}}
-  return y});
- links.forEach(function(L){if(!L.used)out.push({t:L.t,m:L.m,at:L.date,sp:L.sp,ap:L.ap,au:L.au?A(L.au):''})});
- out.forEach(function(e){if(e.at)e.d=fmt(e.at)});
- out.sort(function(a,b){return (b.at?new Date(b.at):0)-(a.at?new Date(a.at):0)});
- render(out);
-}
-build();
-
-document.querySelector('#phil .pb').onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/P5dMKer5bEo?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='CI Philosophy';var v=document.getElementById('phil');v.style.backgroundImage='none';v.replaceChildren(f)};
-var user=null,sb=null;
-try{if(SB_URL&&SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(x){}
-var dlg=document.getElementById('login'),msg=document.getElementById('lmsg'),em=document.getElementById('lem'),cd=document.getElementById('lcode'),ab=document.getElementById('authbtn');
-ab.parentNode.hidden=!sb;
-function openLogin(){if(user)return;dlg.showModal()}
-function setUser(u){user=u||null;ab.textContent=user?'Log out':'Log in'}
-ab.onclick=function(){if(user){if(sb)sb.auth.signOut()}else openLogin()};
-document.getElementById('lclose').onclick=function(){dlg.close()};
-document.getElementById('lsend').onclick=async function(){if(!sb)return;var v=em.value.trim();if(!v||!em.checkValidity()){msg.textContent='Please enter a valid email.';return}
- msg.textContent='Sending…';var r=await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}});
- if(r.error){msg.textContent=r.error.message;return}msg.textContent='We emailed you a code. Type it below.';document.getElementById('lstep2').hidden=false};
-document.getElementById('lverify').onclick=async function(){if(!sb)return;var r=await sb.auth.verifyOtp({email:em.value.trim(),token:cd.value.trim(),type:'email'});
- if(r.error){msg.textContent=r.error.message;return}dlg.close()};
-if(sb){sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user)});sb.auth.onAuthStateChange(function(_e,x){setUser(x&&x.user)})}
-</script>
-</body>
-</html>
+ {t:'EP-3 · Learn about Cricket in Hindi',at:'2026-10-22',d:'22 Oct 2026
